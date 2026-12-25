@@ -897,13 +897,21 @@ async function cargarGaleria(){
     });
     fotos.sort(function(a,b){ return a.name.localeCompare(b.name, 'es', {numeric:true}); });
     grid.innerHTML = '';
-    fotosGaleria = fotos.map(function(f){ return f.download_url; });
+    fotosGaleria = fotos.map(function(f){ return 'torneo-fotos/' + encodeURIComponent(f.name); });
     fotos.forEach(function(foto, index){
       var img = document.createElement('img');
-      img.src = foto.download_url;
+      img.src = 'torneo-fotos/' + encodeURIComponent(foto.name);
       img.alt = 'Las Marías Elite Classic 2026';
       img.loading = index < 8 ? 'eager' : 'lazy';
       img.addEventListener('click', function(){ abrirLightbox(index); });
+      img.addEventListener('error', function(){
+        if (!img.dataset.reintento) {
+          img.dataset.reintento = '1';
+          setTimeout(function(){ img.src = 'torneo-fotos/' + encodeURIComponent(foto.name) + '?r=1'; }, 600);
+        } else {
+          img.style.display = 'none';
+        }
+      });
       grid.appendChild(img);
     });
     if (!fotos.length) grid.innerHTML = '<p class="empty">No hay fotografías disponibles.</p>';
