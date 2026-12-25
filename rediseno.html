@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1628">
+<title>Organización Brillando Juntos L.L.C.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,560;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1628; --navy-2:#0E1E38; --navy-3:#132741;
+  --gold:#C9A227; --gold-soft:#D8B166; --gold-text:#97771A; --gold-tint:#F6F1E3;
+  --ink:#1E2732; --muted:#5D6875; --line:#E6E1D3; --line-soft:#E9E7E0;
+  --bg-soft:#F7F5EF; --white:#ffffff; --max:1180px; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+::selection{background:var(--gold);color:var(--navy)}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+section{padding:88px 0}
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:60;background:rgba(10,22,40,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(216,177,102,.28)}
+.navin{min-height:74px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:13px;margin-right:auto;text-decoration:none}
+.brand img{width:50px;height:50px;object-fit:contain}
+.brand span{font-weight:800;font-size:14.5px;letter-spacing:1.4px;color:#fff;line-height:1.2}
+.brand small{display:block;font-size:10px;font-weight:700;letter-spacing:3.4px;color:var(--gold-soft)}
+.links{display:flex;gap:22px;align-items:center}
+.links a{text-decoration:none;font-size:12.5px;font-weight:600;letter-spacing:.5px;color:#E8ECF2}
+.links a:hover{color:var(--gold-soft)}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;background:var(--gold);color:var(--navy);text-decoration:none;font-size:12px;font-weight:800;letter-spacing:1.2px;border:1px solid var(--gold);cursor:pointer;transition:.25s ease;font-family:Inter,sans-serif;text-transform:uppercase}
+.btn:hover{background:#B08D1E;border-color:#B08D1E;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--navy);border-color:#C9CFD8}
+.btn-outline:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn-navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-3);border-color:var(--navy-3)}
+.links .btn{padding:11px 22px}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:10px}
+.burger span{display:block;width:26px;height:2px;background:#fff;border-radius:2px;margin:6px 0}
+.mobile-menu{display:none;border-top:1px solid rgba(255,255,255,.09);background:var(--navy-2);padding:10px 20px 18px}
+.mobile-menu a{display:block;padding:13px 4px;text-decoration:none;font-weight:600;font-size:14px;color:#EDF0F5;border-bottom:1px solid rgba(255,255,255,.08)}
+.mobile-menu.open{display:block}
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:0;overflow:hidden;background:var(--navy);color:#fff}
+.hero-grid{position:relative;display:block;min-height:calc(100svh - 74px);display:flex;align-items:center;padding:96px 0 110px}
+.hero-grid>div:first-child{position:relative;z-index:2;max-width:660px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:3.2px;text-transform:uppercase;color:var(--gold-text);margin-bottom:16px}
+.hero .eyebrow{color:var(--gold-soft)}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:clamp(44px,6vw,78px);line-height:1.03;margin:0 0 22px;color:#fff;letter-spacing:-.01em}
+.hero p.lead{font-size:clamp(15.5px,1.8vw,18.5px);color:rgba(255,255,255,.82);max-width:540px;margin:0 0 34px;font-weight:400}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.hero .btn-outline{color:#fff;border-color:rgba(255,255,255,.55)}
+.hero .btn-outline:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff}
+.hero-note{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.4px;color:rgba(255,255,255,.75)}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;display:block;background:var(--gold)}
+.dots i:nth-child(2){background:rgba(255,255,255,.55)}
+.dots i:nth-child(3){background:rgba(255,255,255,.3)}
+.hero-visual{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:0}
+.hero-photo{position:absolute;inset:0;overflow:hidden}
+.hero-photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,17,32,.93) 0%,rgba(8,17,32,.78) 42%,rgba(8,17,32,.45) 72%,rgba(8,17,32,.35) 100%),linear-gradient(0deg,rgba(8,17,32,.55) 0%,rgba(8,17,32,0) 34%);pointer-events:none}
+.deco{display:none}
+.badge svg{width:24px;height:24px;display:block}
+.sc-icon svg{width:20px;height:20px;display:block}
+.trophy{color:var(--gold)}
+.trophy svg{width:26px;height:26px;vertical-align:-5px;display:inline-block}
+.medal{display:inline-block;width:22px;height:22px;vertical-align:-4px;margin-right:3px}
+.medal svg{width:100%;height:100%;display:block}
+.carousel{position:absolute;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:0;transition:opacity .9s ease}
+.slide.active{opacity:1}
+.car-btn{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,22,40,.45);color:#fff;cursor:pointer;display:grid;place-items:center;transition:.2s;backdrop-filter:blur(4px)}
+.car-btn:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.car-btn svg{width:20px;height:20px}
+.car-prev{left:18px} .car-next{right:18px}
+.car-dots{position:absolute;z-index:2;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.car-dot{width:9px;height:9px;border-radius:999px;border:none;background:rgba(255,255,255,.5);cursor:pointer;padding:0;transition:width .25s ease,background .25s ease}
+.car-dot.active{width:28px;background:var(--gold)}
+/* ---------- SECTION HEADS ---------- */
+.section-head{max-width:720px;margin-bottom:44px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head h2{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:clamp(31px,4.2vw,48px);line-height:1.08;margin:0 0 14px;color:var(--navy);letter-spacing:-.01em}
+.section-head h2::after{content:"";display:block;width:58px;height:2px;background:var(--gold);margin-top:20px}
+.section-head.center h2::after{margin-left:auto;margin-right:auto}
+.section-head p{color:var(--muted);margin:0;font-size:16px}
+/* ---------- CARDS ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);padding:42px 30px 32px;box-shadow:0 12px 32px rgba(10,22,40,.05);position:relative;transition:.25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(10,22,40,.10);border-color:#D9C98F}
+.card .badge{position:absolute;top:-24px;left:30px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--navy);background:linear-gradient(135deg,var(--gold-soft),var(--gold));box-shadow:0 10px 20px rgba(160,128,32,.30)}
+.card h3{margin:8px 0 10px;font-size:18.5px;color:var(--navy);font-weight:700;letter-spacing:-.01em}
+.card p{color:var(--muted);margin:0;font-size:14.5px}
+.soft{background:var(--bg-soft)}
+/* ---------- IMPACT ---------- */
+.impact{background:linear-gradient(180deg,var(--navy-2),var(--navy));color:#fff;text-align:center}
+.impact h2{color:#fff;font-family:Fraunces,Georgia,serif;font-weight:560;font-size:clamp(29px,4vw,44px);margin:0 0 36px;letter-spacing:-.01em}
+.impact-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:900px;margin:0 auto}
+.stat-num{font-family:Fraunces,Georgia,serif;font-size:clamp(52px,7vw,82px);font-weight:560;line-height:1;color:#fff}
+.stat-num.n-lime{color:var(--gold-soft)} .stat-num.n-turquoise{color:#fff} .stat-num.n-magenta{color:var(--gold-soft)}
+.stat-label{font-size:13px;font-weight:600;color:#B9C3D4;margin-top:10px;letter-spacing:.3px}
+.impact p.lead{color:#A9B5C9;max-width:640px;margin:0 auto 40px}
+/* ---------- ACTIVIDADES ---------- */
+.next-card{display:flex;justify-content:space-between;gap:28px;align-items:center;background:#fff;border:1px solid var(--line-soft);border-left:3px solid var(--gold);border-radius:var(--radius);padding:34px 36px;box-shadow:0 12px 32px rgba(10,22,40,.05);flex-wrap:wrap}
+.next-card h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:30px;margin:0 0 8px;color:var(--navy);letter-spacing:.2px}
+.next-card p{color:var(--muted);margin:0;max-width:560px}
+.next-card.game-card{margin-bottom:22px;justify-content:flex-start}
+.game-date{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--navy);color:#fff;border-radius:12px;min-width:94px;padding:16px 12px;flex-shrink:0}
+.gd-day{font-family:Fraunces,Georgia,serif;font-size:40px;font-weight:600;line-height:1}
+.gd-month{font-size:11.5px;font-weight:800;letter-spacing:2.5px;color:var(--gold-soft);margin-top:5px}
+.game-info{flex:1;min-width:240px}
+.game-info .eyebrow{margin-bottom:6px}
+.game-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px}
+.game-meta span{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--navy)}
+.game-meta svg{width:18px;height:18px;color:var(--gold-text);flex-shrink:0}
+/* ---------- TORNEO ---------- */
+.torneo{background:var(--bg-soft)}
+.torneo-card{background:#fff;border:1px solid var(--line-soft);border-radius:20px;padding:44px;box-shadow:0 18px 44px rgba(10,22,40,.06);display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.torneo-card img{width:100%;max-width:300px;justify-self:center;border-radius:14px}
+.torneo-card h2{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:clamp(30px,4vw,46px);color:var(--navy);margin:0 0 12px;line-height:1.08;letter-spacing:-.01em}
+.torneo-card p{color:var(--muted);margin:0 0 20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1px solid #CDBE8E;border-radius:999px;padding:7px 15px;font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--navy)}
+.torneo-panel{margin-top:26px;background:#fff;border:1px solid var(--line-soft);border-radius:20px;padding:44px;box-shadow:0 18px 44px rgba(10,22,40,.06)}
+.torneo-panel[hidden]{display:none}
+.torneo-panel h3{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--navy);font-size:24px;margin:36px 0 18px;letter-spacing:-.01em}
+.torneo-panel h3:first-child{margin-top:0}
+.winners-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.winner{background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:14px;padding:24px;border-top:3px solid var(--gold)}
+.winner h4{margin:0 0 12px;font-size:12.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--navy)}
+.winner p{margin:6px 0;font-size:14px;color:var(--muted)}
+.winner strong{color:var(--ink)}
+details.school{background:#fff;border:1px solid var(--line-soft);border-left:3px solid var(--gold);border-radius:12px;padding:17px 19px;margin-bottom:12px;transition:box-shadow .2s ease}
+details.school:hover{box-shadow:0 10px 26px rgba(10,22,40,.08)}
+details.school summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:15px;list-style:none;display:flex;align-items:center;gap:4px}
+details.school summary::-webkit-details-marker{display:none}
+details.school summary::after{content:"+";font-size:22px;color:var(--gold-text);font-weight:600;margin-left:6px}
+details.school[open] summary::after{content:"–"}
+.sc-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:var(--gold-tint);color:var(--navy);margin-right:10px;flex:none}
+.sc-count{margin-left:auto;background:var(--navy);color:#fff;font-size:11px;font-weight:700;letter-spacing:.6px;padding:5px 13px;border-radius:999px;white-space:nowrap}
+.school-pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.school-pills span{background:#fff;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:500;padding:7px 15px;border-radius:999px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.school-pills span:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(10,22,40,.10);border-color:var(--gold)}
+.center{text-align:center}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.gallery-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;cursor:pointer;background:var(--bg-soft);transition:.2s}
+.gallery-grid img:hover{transform:scale(1.03)}
+.gallery-wrap[hidden]{display:none}
+.empty{color:var(--muted);text-align:center;padding:20px}
+/* ---------- CREADORES ---------- */
+.cre-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:48px;align-items:center}
+.cre-photo{position:relative}
+.cre-photo img{width:100%;border-radius:20px;box-shadow:0 24px 54px rgba(10,22,40,.16);display:block}
+.cre-text .eyebrow{margin-bottom:10px}
+.cre-text h2{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:clamp(29px,4vw,44px);line-height:1.1;margin:0 0 20px;color:var(--navy);letter-spacing:-.01em}
+.cre-quote{font-family:Fraunces,Georgia,serif;font-size:19.5px;line-height:1.6;color:#333D4D;font-style:italic;margin:0 0 26px;padding-left:26px;border-left:2px solid var(--gold)}
+.cre-names{margin:0}
+.cre-names strong{color:var(--navy);font-size:16.5px}
+.cre-names span{display:block;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.4px;margin-top:4px}
+/* ---------- EQUIPOS ---------- */
+#equipos{position:relative;overflow:hidden}
+.equipos-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
+.equipos-bg [stroke]{stroke:#0A1628}
+.equipos-bg marker path{fill:#C9A227}
+#equipos .wrap{position:relative;z-index:1}
+.team-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 36px}
+.team-tab{border:1px solid #D8D2C0;background:#fff;color:var(--navy);border-radius:999px;padding:11px 24px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.2s;font-family:inherit}
+.team-tab:hover{border-color:var(--gold);color:var(--navy)}
+.team-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.player-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.player-grid.centered{grid-template-columns:repeat(auto-fit,minmax(200px,260px));justify-content:center}
+.player-card{background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.25s ease;box-shadow:0 10px 26px rgba(10,22,40,.05)}
+.player-card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(10,22,40,.11);border-color:#D9C98F}
+.player-photo{aspect-ratio:1/1;background:var(--gold-tint);display:grid;place-items:center;overflow:hidden}
+.player-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.player-photo svg{width:44%;height:44%;color:#C4BBA3}
+.player-info{padding:15px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.player-name{font-weight:700;color:var(--navy);font-size:14px;line-height:1.3}
+.player-num{background:var(--gold);color:var(--navy);font-weight:800;font-size:12px;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.player-pos{font-size:12px;color:var(--muted);font-weight:600;text-align:right;line-height:1.35}
+.empty-roster{text-align:center;padding:52px 20px;color:var(--muted);border:1.5px dashed #D8D2C0;border-radius:var(--radius);background:#fff}
+.empty-roster svg{width:52px;height:52px;color:#CFC8B2;margin-bottom:12px}
+.empty-roster p{margin:0;font-weight:600;font-size:15px}
+/* ---------- PERFIL DE JUGADOR ---------- */
+.pm{position:fixed;inset:0;background:rgba(6,12,22,.93);display:none;place-items:center;z-index:110;padding:20px}
+.pm.open{display:grid}
+.pm-card{background:#fff;border-radius:20px;overflow:hidden;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative;animation:pmIn .28s ease}
+@keyframes pmIn{from{transform:translateY(26px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.pm-photo{aspect-ratio:1/1;background:linear-gradient(160deg,var(--navy-3),var(--navy));display:grid;place-items:center;overflow:hidden}
+.pm-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pm-photo svg{width:40%;height:40%;color:#7C8AA0}
+.pm-body{padding:28px 28px 32px}
+.pm-team{font-size:11px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;margin-bottom:8px;color:var(--gold-text)}
+.pm-detalle{color:var(--muted);font-size:13.5px;margin:14px 0 0;line-height:1.6}
+.pm-name{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:31px;color:var(--navy);margin:0 0 6px;letter-spacing:-.01em}
+.pm-meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.pm-meta span{background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:12.5px;font-weight:700;color:var(--navy)}
+.pm-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,22,40,.55);color:#fff;font-size:19px;cursor:pointer;display:grid;place-items:center;transition:.2s;z-index:2}
+.pm-close:hover{background:var(--gold);color:var(--navy)}
+/* ---------- CONTACTO ---------- */
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+.info-card{background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;border-radius:var(--radius);padding:36px}
+.info-card h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0 0 12px;font-size:21px}
+.info-card p{color:#B9C3D4;font-size:14.5px;margin:0 0 22px}
+.donate-card{margin-top:26px;background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);padding:32px;display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;box-shadow:0 12px 32px rgba(10,22,40,.05)}
+.donate-card img{width:100%;max-width:200px;border:1px solid var(--line);border-radius:14px;background:#fff;display:block;margin:0 auto}
+.donate-card h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0 0 10px;font-size:23px;color:var(--navy)}
+.donate-card p{color:var(--muted);font-size:15px;margin:0 0 12px;line-height:1.6}
+.donate-path{display:inline-block;background:var(--bg-soft);border:1px dashed #CFC8B2;border-radius:10px;padding:8px 16px;font-size:15px;color:var(--navy);margin:4px 0 0 !important}
+/* ---------- FOOTER ---------- */
+footer{background:#FBFAF6;border-top:1px solid var(--line);padding:40px 0 28px}
+.footerin{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:14px}
+.footer-brand img{width:56px;height:56px;object-fit:contain}
+.footer-brand strong{display:block;color:var(--navy);font-size:14px;letter-spacing:.6px}
+.footer-brand span{font-size:12.5px;color:var(--muted)}
+.social{display:flex;gap:10px}
+.social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--navy);text-decoration:none;font-weight:800;font-size:15px;transition:.2s}
+.social a:hover{background:var(--gold);color:var(--navy)}
+.copyright{text-align:center;color:#98A0AC;font-size:12px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.credit{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;font-size:12.5px;color:#98A0AC}
+.credit img{height:38px;width:auto;display:block}
+/* ---------- LIGHTBOX ---------- */
+.lightbox{position:fixed;inset:0;background:rgba(6,12,22,.94);display:none;place-items:center;z-index:100;padding:20px}
+.lightbox.open{display:grid}
+.lightbox img{max-width:min(92vw,1100px);max-height:86vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb-btn{position:absolute;background:rgba(255,255,255,.13);border:0;color:#fff;font-size:26px;width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.lb-btn:hover{background:var(--gold);color:var(--navy)}
+.lb-close{top:22px;right:22px}
+.lb-prev{left:18px;top:50%;transform:translateY(-50%)}
+.lb-next{right:18px;top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;font-weight:600;letter-spacing:1px}
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:960px){
+  .links{display:none}
+  .burger{display:block}
+  .hero-grid{min-height:calc(100svh - 74px);padding:72px 0 96px}
+  .hero h1{font-size:clamp(38px,10.5vw,54px)}
+  .cre-grid,.torneo-card,.contact-grid,.donate-card{grid-template-columns:1fr}
+  .grid,.winners-grid{grid-template-columns:1fr}
+  .player-grid{grid-template-columns:repeat(2,1fr)}
+  .impact-stats{grid-template-columns:1fr;gap:32px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .torneo-card,.torneo-panel{padding:28px}
+  .next-card{padding:26px}
+  section{padding:60px 0}
+  .car-prev{left:10px} .car-next{right:10px}
+}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+</style>
+
+</head>
+<body>
+
+<nav>
+  <div class="wrap navin">
+    <a class="brand" href="#inicio">
+      <img src="BRILLANDO JUNTOS LOGO.PNG" alt="Logo Organización Brillando Juntos L.L.C.">
+      <span>BRILLANDO JUNTOS<small>L.L.C.</small></span>
+    </a>
+    <div class="links">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Lo que ofrecemos</a>
+      <a href="#actividades">Actividades</a>
+      <a href="#elite-classic">Elite Classic</a>
+      <a href="#equipos">Equipos</a>
+      <a href="#directiva">Directiva</a>
+      <a class="btn" href="#contacto" style="padding:10px 20px">CONTÁCTANOS</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#nosotros">Nosotros</a>
+    <a href="#servicios">Lo que ofrecemos</a>
+    <a href="#actividades">Actividades</a>
+    <a href="#elite-classic">Elite Classic</a>
+    <a href="#equipos">Equipos</a>
+    <a href="#directiva">Directiva</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Baloncesto · Recreación · Comunidad</div>
+      <h1>Un espacio para crecer, compartir y pertenecer.</h1>
+      <p class="lead">Organización Brillando Juntos L.L.C. impacta a jóvenes a través del baloncesto, la recreación y espacios de sana convivencia para varones y féminas.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#servicios">CONOCE LO QUE HACEMOS</a>
+        <a class="btn btn-outline" href="#contacto">CONTÁCTANOS</a>
+      </div>
+      <div class="hero-note">
+        <span class="dots"><i></i><i></i><i></i></span>
+        Organización sin fines de lucro · Las Marías
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="deco deco-magenta" aria-hidden="true"></span>
+      <span class="deco deco-ring" aria-hidden="true"></span>
+      <span class="deco deco-lime" aria-hidden="true"></span>
+      <div class="hero-photo">
+        <div class="carousel" id="hero-carousel" aria-roledescription="carrusel" aria-label="Fotos del torneo Las Marías Elite Classic">
+        <img class="slide active" src="https://raw.githubusercontent.com/lasmariaseliteclassic/lasmariaseliteclassic.github.io/main/torneo-fotos/IMG_3829.jpeg" alt="Jugador de Knights EPC con el balón en el torneo Las Marías Elite Classic 2026" loading="eager" fetchpriority="high">
+        <img class="slide" src="https://raw.githubusercontent.com/lasmariaseliteclassic/lasmariaseliteclassic.github.io/main/torneo-fotos/IMG_3840.jpeg" alt="Jugador de Knights EPC en acción" loading="lazy">
+        <img class="slide" src="https://raw.githubusercontent.com/lasmariaseliteclassic/lasmariaseliteclassic.github.io/main/torneo-fotos/IMG_6915.jpeg" alt="Jugadoras en plena acción de juego" loading="lazy">
+        <img class="slide" src="https://raw.githubusercontent.com/lasmariaseliteclassic/lasmariaseliteclassic.github.io/main/torneo-fotos/IMG_6924.jpeg" alt="Equipo femenino Storm Queens EPC" loading="lazy">
+        <img class="slide" src="https://raw.githubusercontent.com/lasmariaseliteclassic/lasmariaseliteclassic.github.io/main/torneo-fotos/IMG_6933.jpeg" alt="Jugadora del equipo Elvira" loading="lazy">
+        <img class="slide" src="https://raw.githubusercontent.com/lasmariaseliteclassic/lasmariaseliteclassic.github.io/main/torneo-fotos/IMG_6942.jpeg" alt="Jugadora de Storm Queens EPC con el balón" loading="lazy">
+        <img class="slide" src="https://raw.githubusercontent.com/lasmariaseliteclassic/lasmariaseliteclassic.github.io/main/torneo-fotos/IMG_6954.jpeg" alt="Jugador driblando en el torneo" loading="lazy">
+        <img class="slide" src="https://raw.githubusercontent.com/lasmariaseliteclassic/lasmariaseliteclassic.github.io/main/torneo-fotos/IMG_6963.jpeg" alt="Jugador de Knights EPC en acción" loading="lazy">
+        <img class="slide" src="https://raw.githubusercontent.com/lasmariaseliteclassic/lasmariaseliteclassic.github.io/main/torneo-fotos/IMG_6991.jpeg" alt="Jugadores de Knights EPC en el banquillo" loading="lazy">
+        <img class="slide" src="https://raw.githubusercontent.com/lasmariaseliteclassic/lasmariaseliteclassic.github.io/main/torneo-fotos/IMG_7010.jpeg" alt="Acción de juego del torneo Elite Classic 2026" loading="lazy">
+          <button class="car-btn car-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="car-btn car-next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          <div class="car-dots">
+          <button class="car-dot active" data-i="0" aria-label="Ir a la foto 1"></button>
+          <button class="car-dot" data-i="1" aria-label="Ir a la foto 2"></button>
+          <button class="car-dot" data-i="2" aria-label="Ir a la foto 3"></button>
+          <button class="car-dot" data-i="3" aria-label="Ir a la foto 4"></button>
+          <button class="car-dot" data-i="4" aria-label="Ir a la foto 5"></button>
+          <button class="car-dot" data-i="5" aria-label="Ir a la foto 6"></button>
+          <button class="car-dot" data-i="6" aria-label="Ir a la foto 7"></button>
+          <button class="car-dot" data-i="7" aria-label="Ir a la foto 8"></button>
+          <button class="car-dot" data-i="8" aria-label="Ir a la foto 9"></button>
+          <button class="car-dot" data-i="9" aria-label="Ir a la foto 10"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="nosotros">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Quiénes somos</div>
+      <h2>Brillando juntos dentro y fuera de la cancha</h2>
+      <p>Somos una organización enfocada en ofrecer a nuestra juventud oportunidades de desarrollo mediante el baloncesto y un ambiente recreativo donde también puedan compartir, escuchar música y disfrutar de un espacio de convivencia.</p>
+    </div>
+    <div class="grid">
+      <div class="card c-turquoise">
+        <div class="badge b-turquoise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M3.5 12h17"/><path d="M6 6c2.8 2.8 2.8 9.2 0 12"/><path d="M18 6c-2.8 2.8-2.8 9.2 0 12"/></svg></div>
+        <h3>Desarrollo deportivo</h3>
+        <p>Baloncesto para jóvenes varones y féminas, con espacios para aprender, practicar y desarrollarse.</p>
+      </div>
+      <div class="card c-magenta">
+        <div class="badge b-magenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.5c.6-3.4 3.1-5.4 6.2-5.4s5.6 2 6.2 5.4"/><circle cx="16.8" cy="9" r="2.6"/><path d="M15.9 14.2c2.7.5 4.7 2.4 5.2 5.3"/></svg></div>
+        <h3>Comunidad</h3>
+        <p>Un ambiente para crear vínculos, compartir experiencias positivas y fortalecer el sentido de pertenencia.</p>
+      </div>
+      <div class="card c-lime">
+        <div class="badge b-lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 17.5V6l9.5-2v11.5"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg></div>
+        <h3>Recreación</h3>
+        <p>El espacio también recibe jóvenes que no participan directamente de las clases, pero desean compartir y recrearse sanamente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap cre-grid">
+    <div class="cre-photo">
+      <img src="organizadores.jpg" alt="Antonio Feliciano (Vaquero) y Yolanda Pérez, creadores de Organización Brillando Juntos L.L.C." loading="lazy">
+    </div>
+    <div class="cre-text">
+      <div class="eyebrow">Nuestros creadores</div>
+      <h2>Brillando Juntos nació del corazón</h2>
+      <p class="cre-quote">“Esta organización existe porque creemos que cada joven de Las Marías merece una oportunidad: un espacio donde crecer, aprender y soñar a través del baloncesto. Aquí no solo formamos atletas, formamos personas de bien. Y mientras haya un joven con ganas de brillar, aquí estaremos.”</p>
+      <p class="cre-names"><strong>Antonio Feliciano (Vaquero)</strong> y <strong>Yolanda Pérez</strong><span>Fundadores de la organización</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="impact">
+  <div class="wrap">
+    <h2>Impacto en la comunidad</h2>
+    <p class="lead">Actualmente impactamos alrededor de 50 jóvenes de forma directa a través de nuestras iniciativas de baloncesto y recreación. Nuestro propósito es seguir ampliando ese alcance.</p>
+    <div class="impact-stats">
+      <div><div class="stat-num n-lime">+50</div><div class="stat-label">Jóvenes impactados directamente</div></div>
+      <div><div class="stat-num n-turquoise">3</div><div class="stat-label">Programas deportivos y recreativos</div></div>
+      <div><div class="stat-num n-magenta">1</div><div class="stat-label">Torneo juvenil: Elite Classic</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="servicios">
+  <div class="wrap">
+    <div class="section-head center">
+      <div class="eyebrow">Lo que ofrecemos</div>
+      <h2>Baloncesto con propósito</h2>
+      <p>Programas y experiencias dirigidas a crear oportunidades deportivas y recreativas para nuestra juventud.</p>
+    </div>
+    <div class="grid">
+      <div class="card c-turquoise">
+        <div class="badge b-turquoise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M3.5 12h17"/><path d="M6 6c2.8 2.8 2.8 9.2 0 12"/><path d="M18 6c-2.8 2.8-2.8 9.2 0 12"/></svg></div>
+        <h3>Baloncesto masculino</h3>
+        <p>Espacios de práctica y desarrollo para jóvenes varones.</p>
+      </div>
+      <div class="card c-magenta">
+        <div class="badge b-magenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M3.5 12h17"/><path d="M6 6c2.8 2.8 2.8 9.2 0 12"/><path d="M18 6c-2.8 2.8-2.8 9.2 0 12"/></svg></div>
+        <h3>Baloncesto femenino</h3>
+        <p>Oportunidades de participación y desarrollo para jóvenes féminas.</p>
+      </div>
+      <div class="card c-lime">
+        <div class="badge b-lime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17"/><path d="M8 3v3.6M16 3v3.6"/></svg></div>
+        <h3>Actividades y eventos</h3>
+        <p>Experiencias deportivas y recreativas que conectan atletas, familias, escuelas y comunidad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="actividades">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Mantente pendiente</div>
+      <h2>Próximas actividades</h2>
+    </div>
+    <div class="next-card game-card">
+      <div class="game-date" aria-hidden="true">
+        <span class="gd-day">02</span>
+        <span class="gd-month">OCT 2026</span>
+      </div>
+      <div class="game-info">
+        <div class="eyebrow">Juego de fogueo · Equipos A y B</div>
+        <h3>vs Escuela Patria Latorre</h3>
+        <div class="game-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17"/><path d="M8 3v3.6M16 3v3.6"/></svg> Viernes, 2 de octubre de 2026 · 6:00 PM</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Coliseo Municipal de Las Marías</span>
+        </div>
+      </div>
+    </div>
+    <div class="next-card">
+      <div>
+        <h3>MÁS EN CAMINO</h3>
+        <p>Seguiremos publicando aquí nuestras próximas prácticas especiales, actividades, eventos y oportunidades de participación.</p>
+      </div>
+      <a class="btn" href="#contacto">SOLICITAR INFORMACIÓN</a>
+    </div>
+  </div>
+</section>
+
+<section class="torneo" id="elite-classic">
+  <div class="wrap">
+    <div class="torneo-card">
+      <img src="elite-classic-logo.jpg" alt="Las Marías Elite Classic 2026">
+      <div>
+        <div class="eyebrow">Nuestros eventos · Edición 2026</div>
+        <h2>Las Marías Elite Classic</h2>
+        <p>El torneo queda como parte de la historia de Organización Brillando Juntos L.L.C. Aquí conservamos una mirada rápida a la edición 2026: escuelas participantes, protagonistas y fotografías.</p>
+        <div class="chips">
+          <span class="chip chip-magenta">JUNIOR</span>
+          <span class="chip chip-turquoise">SENIOR</span>
+          <span class="chip chip-lime">SENIOR FEMENINO</span>
+        </div>
+        <button class="btn btn-navy" id="btn-torneo">VER INFORMACIÓN DEL TORNEO</button>
+      </div>
+    </div>
+
+    <div class="torneo-panel" id="panel-torneo" hidden>
+      <h3><span class="trophy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20.5h8"/><path d="M12 16.5v4"/><path d="M7 3.5h10V9a5 5 0 0 1-10 0V3.5z"/><path d="M7 5.5H4.2A1.2 1.2 0 0 0 3 6.7c0 2.6 2 4.7 4.6 4.9"/><path d="M17 5.5h2.8a1.2 1.2 0 0 1 1.2 1.2c0 2.6-2 4.7-4.6 4.9"/></svg></span> Campeones y subcampeones 2026</h3>
+      <div class="winners-grid">
+        <div class="winner">
+          <h4>Junior</h4>
+          <p><span class="medal"><svg viewBox="0 0 24 24"><path d="M9 2.5 12 9l3-6.5" fill="none" stroke="#d61e6d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="15.5" r="6" fill="#f6b93b" stroke="#c98412" stroke-width="1.5"/></svg></span> <strong>Campeón:</strong><br>Escuela Domingo Aponte Collazo A</p>
+          <p><span class="medal"><svg viewBox="0 0 24 24"><path d="M9 2.5 12 9l3-6.5" fill="none" stroke="#12a0a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="15.5" r="6" fill="#ccd2e0" stroke="#9aa3b8" stroke-width="1.5"/></svg></span> <strong>Subcampeón:</strong><br>Escuela Eva Patria y Custodio A</p>
+        </div>
+        <div class="winner w-turquoise">
+          <h4>Senior</h4>
+          <p><span class="medal"><svg viewBox="0 0 24 24"><path d="M9 2.5 12 9l3-6.5" fill="none" stroke="#d61e6d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="15.5" r="6" fill="#f6b93b" stroke="#c98412" stroke-width="1.5"/></svg></span> <strong>Campeón:</strong><br>Escuela Domingo Aponte Collazo A</p>
+          <p><span class="medal"><svg viewBox="0 0 24 24"><path d="M9 2.5 12 9l3-6.5" fill="none" stroke="#12a0a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="15.5" r="6" fill="#ccd2e0" stroke="#9aa3b8" stroke-width="1.5"/></svg></span> <strong>Subcampeón:</strong><br>Escuela Eva Patria y Custodio A</p>
+        </div>
+        <div class="winner w-lime">
+          <h4>Senior Femenino</h4>
+          <p><span class="medal"><svg viewBox="0 0 24 24"><path d="M9 2.5 12 9l3-6.5" fill="none" stroke="#d61e6d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="15.5" r="6" fill="#f6b93b" stroke="#c98412" stroke-width="1.5"/></svg></span> <strong>Campeonas:</strong><br>Escuela Domingo Aponte Collazo</p>
+          <p><span class="medal"><svg viewBox="0 0 24 24"><path d="M9 2.5 12 9l3-6.5" fill="none" stroke="#12a0a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="15.5" r="6" fill="#ccd2e0" stroke="#9aa3b8" stroke-width="1.5"/></svg></span> <strong>Subcampeonas:</strong><br>Escuela Loaiza Cordero</p>
+        </div>
+      </div>
+
+      <h3>Escuelas participantes</h3>
+      <details class="school sc-junior">
+        <summary><span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M3.5 12h17"/><path d="M6 6c2.8 2.8 2.8 9.2 0 12"/><path d="M18 6c-2.8 2.8-2.8 9.2 0 12"/></svg></span> Junior <span class="sc-count">12 escuelas</span></summary>
+        <div class="school-pills"><span>Maricao</span><span>MML 2</span><span>MML 3</span><span>MML 4</span><span>Eva Patria y Custodio A</span><span>Eva Patria y Custodio B</span><span>CDI Isabela</span><span>Catalina Morales</span><span>Eugenio M. De Hostos</span><span>Eladio Tirado</span><span>Luis Felipe Crespo</span><span>Lares A</span></div>
+      </details>
+      <details class="school sc-senior">
+        <summary><span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M3.5 12h17"/><path d="M6 6c2.8 2.8 2.8 9.2 0 12"/><path d="M18 6c-2.8 2.8-2.8 9.2 0 12"/></svg></span> Senior <span class="sc-count">14 escuelas</span></summary>
+        <div class="school-pills"><span>Maricao</span><span>Eva Patria y Custodio A</span><span>Eva Patria y Custodio B</span><span>Catalina Morales B</span><span>Quebrada High</span><span>Eladio Tirado A</span><span>Eladio Tirado B</span><span>Ángel P. Millán A</span><span>Ángel P. Millán B</span><span>Luis Felipe Crespo</span><span>Patria Latorre</span><span>CDI Isabela</span><span>Lares A</span><span>Lares B</span></div>
+      </details>
+      <details class="school sc-seniorfem">
+        <summary><span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M3.5 12h17"/><path d="M6 6c2.8 2.8 2.8 9.2 0 12"/><path d="M18 6c-2.8 2.8-2.8 9.2 0 12"/></svg></span> Senior Femenino <span class="sc-count">6 escuelas</span></summary>
+        <div class="school-pills"><span>Eva Patria y Custodio</span><span>Loaiza Cordero</span><span>MML</span><span>ESCAED</span><span>Lares</span><span>Maricao</span></div>
+      </details>
+
+      <h3>Galería del torneo</h3>
+      <div class="center">
+        <button class="btn" id="btn-galeria">VER GALERÍA</button>
+      </div>
+      <div class="gallery-wrap" id="galeria-wrap" hidden>
+        <div class="gallery-grid" id="galeria-fotos"></div>
+        <div class="center" style="margin-top:22px">
+          <button class="btn btn-outline" id="btn-cerrar-galeria">CERRAR GALERÍA</button>
+        </div>
+      </div>
+
+      <div class="center" style="margin-top:34px">
+        <button class="btn btn-outline" id="btn-cerrar-torneo">CERRAR INFORMACIÓN</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="equipos">
+  <svg class="equipos-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0,1 L 9,5 L 0,9 z" fill="#e91e8c" opacity="0.17"/>
+      </marker>
+      <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0,1 L 9,5 L 0,9 z" fill="#19b8c7" opacity="0.17"/>
+      </marker>
+      <marker id="arr-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0,1 L 9,5 L 0,9 z" fill="#a4d233" opacity="0.17"/>
+      </marker>
+    </defs>
+    <!-- media cancha estilo pizarra (lado derecho) -->
+    <g fill="none" stroke="#1f2a7a" stroke-width="5" opacity="0.07">
+      <rect x="980" y="140" width="440" height="520"/>
+      <rect x="980" y="330" width="180" height="180"/>
+      <circle cx="1160" cy="420" r="70"/>
+      <path d="M 1072,132 A 290,290 0 0 1 1072,708"/>
+      <line x1="1045" y1="385" x2="1045" y2="455"/>
+      <circle cx="1072" cy="420" r="20"/>
+    </g>
+    <!-- cancha completa pequeña (abajo izquierda) -->
+    <g fill="none" stroke="#19b8c7" stroke-width="4" opacity="0.07" transform="rotate(-8 300 680)">
+      <rect x="120" y="590" width="360" height="180"/>
+      <line x1="300" y1="590" x2="300" y2="770"/>
+      <circle cx="300" cy="680" r="34"/>
+      <rect x="120" y="630" width="60" height="100"/>
+      <rect x="420" y="630" width="60" height="100"/>
+    </g>
+    <!-- jugadas: flechas punteadas -->
+    <path d="M 240,320 C 390,270 470,350 610,300" fill="none" stroke="#e91e8c" stroke-width="6" stroke-dasharray="14 10" opacity="0.16" marker-end="url(#arr-m)"/>
+    <path d="M 660,760 C 770,680 850,740 950,670" fill="none" stroke="#19b8c7" stroke-width="6" stroke-dasharray="14 10" opacity="0.16" marker-end="url(#arr-t)"/>
+    <path d="M 500,120 C 630,165 720,110 850,155" fill="none" stroke="#a4d233" stroke-width="6" stroke-dasharray="14 10" opacity="0.16" marker-end="url(#arr-l)"/>
+    <path d="M 1240,760 C 1140,700 1180,600 1240,540" fill="none" stroke="#e91e8c" stroke-width="6" stroke-dasharray="14 10" opacity="0.15" marker-end="url(#arr-m)"/>
+    <!-- X defensivas -->
+    <g stroke="#1f2a7a" stroke-width="6" stroke-linecap="round" opacity="0.11">
+      <line x1="336" y1="436" x2="368" y2="468"/><line x1="368" y1="436" x2="336" y2="468"/>
+      <line x1="606" y1="556" x2="638" y2="588"/><line x1="638" y1="556" x2="606" y2="588"/>
+      <line x1="866" y1="286" x2="898" y2="318"/><line x1="898" y1="286" x2="866" y2="318"/>
+      <line x1="1330" y1="420" x2="1362" y2="452"/><line x1="1362" y1="420" x2="1330" y2="452"/>
+    </g>
+    <!-- O ofensivas -->
+    <g fill="none" stroke-width="6" opacity="0.14">
+      <circle cx="452" cy="508" r="17" stroke="#19b8c7"/>
+      <circle cx="762" cy="428" r="17" stroke="#a4d233"/>
+      <circle cx="948" cy="246" r="17" stroke="#e91e8c"/>
+      <circle cx="1268" cy="620" r="17" stroke="#f2499b"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="section-head center">
+      <div class="eyebrow">Nuestros equipos</div>
+      <h2>Equipos EPC</h2>
+      <p>Conoce a los equipos y a los coaches de Organización Brillando Juntos L.L.C. Toca la foto de un jugador, jugadora o coach para ver su perfil.</p>
+    </div>
+    <div class="center" style="margin-bottom:6px">
+      <button class="btn btn-outline" id="btn-equipos">VER EQUIPOS</button>
+    </div>
+    <div id="panel-equipos" hidden>
+      <div class="team-tabs" id="team-tabs"></div>
+      <div class="player-grid" id="player-grid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="directiva">
+  <div class="wrap">
+    <div class="section-head center">
+      <div class="eyebrow">Liderazgo</div>
+      <h2>Directiva de la organización</h2>
+      <p>Las personas que dirigen y guían la misión de Organización Brillando Juntos L.L.C.</p>
+    </div>
+    <div class="player-grid" id="directiva-grid"></div>
+  </div>
+</section>
+
+<div class="pm" id="player-modal">
+  <div class="pm-card">
+    <button class="pm-close" id="pm-close" aria-label="Cerrar perfil">✕</button>
+    <div class="pm-photo" id="pm-photo"></div>
+    <div class="pm-body">
+      <div class="pm-team" id="pm-team"></div>
+      <h3 class="pm-name" id="pm-name"></h3>
+      <div class="pm-meta" id="pm-meta"></div>
+    </div>
+  </div>
+</div>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="section-head" style="margin-bottom:24px">
+          <div class="eyebrow">Conecta con nosotros</div>
+          <h2>Contacto</h2>
+          <p>¿Quieres conocer más sobre nuestros programas, actividades o formas de participar? Comunícate con Organización Brillando Juntos L.L.C.</p>
+        </div>
+        <a class="btn" href="https://www.facebook.com/share/1JsZM6WTZe/?mibextid=wwXIfr" target="_blank" rel="noopener">SÍGUENOS EN FACEBOOK</a>
+      </div>
+      <div class="info-card">
+        <h3>Información de contacto</h3>
+        <p>Podemos añadir aquí teléfono, WhatsApp, correo electrónico, ubicación y redes adicionales cuando quieras.</p>
+        <a class="btn btn-outline" href="https://www.facebook.com/share/1JsZM6WTZe/?mibextid=wwXIfr" target="_blank" rel="noopener" style="border-color:#fff;color:#fff">FACEBOOK</a>
+      </div>
+    </div>
+    <div class="donate-card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA7kAAAO7CAIAAAAeDdScAAA4JElEQVR4nO3dW3bjupItUPOO7H+XeT+0y+WSwxJIAYwAOOfHGbnzOEk8AsASJdvbvu9fAADAL/8vuwEAAFCUrAwAADFZGQAAYrIyAADEZGUAAIjJygAAEJOVAQAgJisDAEBMVgYAgJisDAAAMVkZAABisjIAAMRkZQAAiMnKAAAQk5UBACAmKwMAQExWBgCAmKwMAAAxWRkAAGKyMgAAxGRlAACIycoAABCTlQEAICYrAwBATFYGAICYrAwAADFZGQAAYrIyAADEZGUAAIjJygAAEJOVAQAgJisDAEBMVgYAgJisDAAAMVkZAABisjIAAMRkZQAAiMnKAAAQk5UBACAmKwMAQExWBgCAmKwMAAAxWRkAAGKyMgAAxGRlAACIycoAABCTlQEAICYrAwBATFYGAICYrAwAADFZGQAAYrIyAADEZGUAAIjJygAAEJOVAQAgJisDAEBMVgYAgJisDAAAMVkZAABisjIAAMRkZQAAiMnKAAAQk5UBACAmKwMAQExWBgCAmKwMAAAxWRkAAGKyMgAAxGRlAACIycoAABCTlQEAICYrAwBATFYGAICYrAwAADFZGQAAYrIyAADEZGUAAIjJygAAEJOVAQAgJisDAEBMVgYAgJisDAAAMVkZAABisjIAAMRkZQAAiMnKAAAQk5UBACAmKwMAQExWBgCAmKwMAAAxWRkAAGKyMgAAxGRlAACIycoAABCTlQEAICYrAwBATFYGAICYrAwAADFZGQAAYrIyAADEZGUAAIjJygAAEJOVAQAgJisDAEBMVgYAgJisDAAAMVkZAABisjIAAMRkZQAAiMnKAAAQk5UBACAmKwMAQExWBgCAmKwMAAAxWRkAAGKyMgAAxGRlAACIycoAABCTlQEAICYrAwBATFYGAICYrAwAADFZGQAAYrIyAADEZGUAAIj9y27AK9u2ZTehrn3fG7+y+zC23zpRVvGMGJzGviTOS/toNzZyxPR1v/UUC6G7+tXY3RQnUdbKStzx7mmllTURz5VZkK0WRrCyeKIkuANZGXpKPDkcWgDQnawMAAAxWRkW4XNsANCdrAwAADFZGQAAYrIyAADEZGUAAIjJygAAEJOVAQAgJitDaX7DCAAkkpVZkJ80DAB08S+7AQy37/sNn00m9jrlvrkvDx53f93x9V7ANE70iI633HqWAc9ap+3j01LeiQ5NdPG+QE2LZOVZToXXxu1fb8dnya0zpSpGjOQs5T1LO29i2zYz0tFKg7nMibDMpMwy4LflMxiF7PuetfKX2XGgGqdgTeblhSlOhCkayRpkZQByCKxAfbIyADk8GgTqk5UBACAmKwMAQExWBgCAmKwMAAAxWRkAAGKyMgA5/Mw4oD5ZGYAcfmYcUJ+sDN14SAYswFYGP8nK/Kf9AY9tFAC4iX/ZDbhUYsib4q3GxkZu29Y4kt3zd/0L8tpiw9hSPyPWy0qyet0+L8zO0c+HPFcmnxOLGTkFAe5AVmZBwjcA0IWsDAAAMVkZAABisjIAAMRkZRbkm64AgC5kZQAAiMnKLMjPwQAAupCVAQAgJiuzIJ9XBgC6kJUBACAmK7Og9s8rN36lD0ADwD39y24A89n3/VDEfHwi4vvPv/+y3YuvP3fBp0Y+3eX0Nft6GrHfTR39mZPfI/A0j1P4OXRd5vSpTn7+Zc3Kefzl0/odNIO/b/EY/3DQrpc+NcBEtspHXft21tiLxP2xfZwbG1l54h4WO41aBvxEl99edoph7FuNR7s8aGqu131Rr7SFjtBxwIeOzOt2dt92RizAQ7ofgvWP/u5Llb58BoNRbrikD3V53/cbDlGLo8M4riXQaNBybrls923H1gRPZGUozaEFvGaXgKFkZQAAiMnKAAAQk5WhtMW+mwoA5iIrQ2k+iQi85hU1DCUrA+vzkoOFKW8YSlYGAICYrAysz5vULEx5w1CyMgAAxGRlKM0TIwBIJCszipB3H+YaRqwCKwsq+JfdAIZr3G0PfSf1iB183/efl3205/E3T//XiFv/9X993/dQA15f8NGdXhc8ZNwwDiqJt3cRJhaQVd5TFE/KRgH8JCtz2LgD5vdG//034+Ly69Pl+/9tv3vLBQ91p+P5N/pVR0dhr1vSM3O5Z3l3JyXDOD6DwX8Sz5h931s2+hGHwQ0PmBt2mftQ3kB3sjL5bvsoCAAoTlYGAICYrAyU4510AIqQlQEAICYrAwBATFYGAICYrAwAADFZGQAAYrIyAADEZGUAAIjJypSQ9av7Wu67bduh5vk1hNDOeimofVL8KHTu4F92Ay5lVb/WuD+2DOOJ86/j3Q/ddMRR3Xcku4/MoBnsePdlbj1oGPtGmaOr4O01j/a65ev7lnei3NcG9wzBK/WFFJ4rM8SgvWmlLa94X9abwZRbF5/lh0ONbPniKXqdxeDAdGRlRnEkdGEYOW2l4vFRDSCLrAwAADFZGWAm93zCutIzcmAusjIAAMRkZQAAiMnKADPxaQSAK8nKAAAQk5UBACAmKwMAQExWhtLu+QPCAKAIWbkWwQjgN3sjT5QEl/mX3YA+rJkrzTLaxdvZvXktF0z/EQpTNPLrXTsrtPCG3hbPiXnpfs3i284gWevlnqPN9RbJynTRuKO1b08tFxy02XVs5IkW9u14x3l5fM2go6vXSG7blhhG04fxhnqtl6Pz0njNvhd8SNwbu3vbTuuF2fkMBslGbKB9T6x93w818oZHwtEhgm9ZlVM/iU6xpuoPI3xOVgYuMsXZDwA/ycoAABCTlVmQ55cAQBeyMvQkpgPASmRlFpT47Sa+0wV4zStqmIusDAAAMVkZAK7j3SeYi6wMAAAxWRm4iMdpAExHVgbKkaoBKEJWBmLt360v2l7JaNdkXmBVmx9ewwgnjo23pXj0mn1ru/3ujfetf8F2U6SErL1u0OCkdGeKib6nG247cBnPlRni6LbY8vWHrmlfZmHKG+AysjKjtB/nDn4AoCZZGQAAYrIy+XwIEgCoSVYGAICYrAwAADFZmXy+tw8AqElWBgCAmKwMPXlGDgArkZWhJz/TAwBWIiuTT74EAGqSlRlFAobF+IgRcEOyMkMcDcpvv37btkPXTEzqffsinfSSUhJeMXKNlC1UeXMT2xonsRX7QvsU33AYEwen+9Krn79vWGCD1N+3u1djYnmPqNuWRmbd9+itl9lPEpdV/d375jxX5j9yDEAdianonoHMIchfZGXgIvc8gAGYmqwMANfxohHmskJW9r4JALNwZsFcVsjKAAAwgqwMAAAxWRkAAGKyMgAAxGRlAACIrZCV/fwdAABGWCErAwDACCtkZT+rEqZgqQIwnW2BDzA4gJlR+9LrWOHj1rtlWNCg6TbXnzs0NVk7QMpEHy3au1XjApltRv+yG9DBvu8jVssyFdk+OC1drrAx9ZqaCn3pK6to00ey7Go9MTJv+5I72ulzfUOvS2LcjExxInRc++l9oawVPoMxQtmjN13uyOz73rEBi83yYt1p1LckujvUtuJ9+RImSipeM0epMQqSlQEAICYrA8DEFnu0DNXIyrAI713ehGAEcCVZGRYhQgFAd7IyAADEZGUozScrACCRrAyl+WQFACRaISt78AYAwAgrZGUAmIU3i2AuK2Rl+w7Ab95zq6n7vJhoGGqFrDyCrQcAgH/ZDXjlUGB9+3T5aPxt+fr2R9rdw/eIp+ntjew+2t31LZ4RN23Xfa4rt3Nc5fS98ixvZ40Yz9d9P3HHWQazi8f4XD8vj5t23OTPaSme9OOju1tV+JIWea7cUoiKtZfFRrtjUyfqdV/7vvfqe8dLDbXecd7o7ewcncEpprujlAw69NbtWornmpZcZpYNjdcWycpZbntetkjcINKfnVCNpQq5GjdbezIFycoAABCTlYH1eVgFU/AWEAXJysD6HMAwBS9rKUhWBgCAmKwMAAAxWRkAKMHHpShIVgYAgJisDAAAMVkZACjBz8GgIFl5Vj7U1YVhBABe+JfdgD62bXv7YnRQKvrr1t9/Py6N/bzFzzYsnP+euvY08o9xONr9p3917qnGiTF//JNwBu9s4epdw9taPbEAv/7vuvv9NxdIuWlHLTvYoal5cbQdbdvPf/j7mmsvefv8GlaYuUMrrW9/By3ylkb27XXiGLZbe0v9XPu8dB/J+rceUTzdb504jI13n2INdh/G7jte+jBmPVpq1HHA04e60QJJbG0rfAajvcimKMfujWy54D1HBni44eKaJUX1te/7MidCi8b+prtnNU5khaysyAAAGGGFrAwAACPIygAAaab4oMidycoAAGl8lLQ4WRkAAGIrZGVvXgAAMMIKWdmbFwDApDzyK26FrKzIAIBJeeRX3ApZGQAARlghK3tBBrzm3ScAzlkhK3MTXhTBl4XAeGoMfvqX3YBXbrJc933/2dMTvf6+wuPh2dMVEodxohn8fu741ObXzyO3bQvH/MTdf17hr8ZkCZv3s+Sm8LMX31142/5wCgb1+tx0f9KY7zt+cuuwdP+6XZf18trpi//cSM+V96Fb/yzC1/+wvRlvt5HRW8qJamyvn9N+b1kta/+cIps2fY0qly6611z3zp7YGStfsON9x929u45VcbS/fWdwxLzkLpkWlXewh9w12KL7tjPo1t0llndW3Q4a8PrLMEXiyqIvn8G4SOMy6L5aLL/X+o7PoatllQQ8Sawx5b0Ak/gXI7MMWXlWFiHAjOzeMBdZGQAAYrIyAFxnim/kAL7JygAAEJOVAQAgJisDAEBMVgYAgJisDAAAMVkZAABisjKU1v7jper/IKr6LeRiSgK+/Hqa8mRlRrnhKXioy1njc8N5oRcn+gtWFqxqq7z3dd96une2vYWJ49y3kennQdZIpnecUOKibtd9ZVXetx8GrZeOHc9d0cscRlnr5dCt668XivNcmWNyNx1bHqtS228Zos8ZQzhBVgbgdqRGoJGsDAAAMVkZgOqm+GA6sCRZGWAg7/UDTE1WBqA6j4FfMDgwlKwMAAAxWRkAAGKyMgBMzGfiYShZGYDqxEEgi6wMMJDvuwKYmqwMQHVecgBZtuJvbKXsj+1j0t68EdcEbr6y9n1fsl+nrVQPh07n+t1JcSLhFE8dpPiX3YA33hbQiLLetuovIdKlzEuulpI40euLK21EC28414O6fKLGKg/+7+48ba1z7d6fX/a7bY0dP9SXxq9ML5jX7UzfQtPHh5qqZ+W3Dm09dNGyN91zXg495Et5PXZ0XhrneqWJLl7es6yscBif/nLqviReZ1LdV5Zfe85lfF4ZWJ9TECjLBlXcCllZkQEAMMIKWRkAAEaQlQEAICYrAwBATFYGAICYrAys7+Y/rqss35kN1LdCVnYKAq+tlMlW6ovdG6hvhay80skBALzl6OcyK2RlgNdWen65Ul/gNAuBy8jKHNb4at6LfgBmIXzzl61ycQwKW/u+/7zyoV9A//qy339+XO2Tsf1uz+/Wnmvqdzd79ZcXfk7T7wE/WhirTtb3OPxV7Ycu0uivtX9itXaflw/7klsnHx4lvxv/VB6/q+XDNqy6rNo9aqZvBvi9mh63OLGuf17q6Z9fkFt+3/GTgvnZnaej4fe93l7qdDM47XZZubG/7bfOGsC+LXRsdNS9JFaanWUW4FeBrPzWFMOYZaVl1W6K9VK/Grv3ZaXBWdK9PoOhyP5iZAAAfrtXVgYAgHayMgAAxGRlAACIycpQ2j2/AwkAipCVAQAgJitDaX5ECQAkkpUBACAmKwMAQExWhtJ8bx8AJJKVAQAgJis/27at/pO8ES30PWRdGEaKqL+P5bJUqUM1FrdVnqFDe/3bjtz25EiZ4lVHu+NgzlLer2999L6NA9h+2fYZabxm9wueuHL3W5dV+QD6OjXO1/eo706Sa67CLj6YdLTIc+WWklXWV9r3fbEBT+xRYnm/vex6Ez2CUfpL8Wx0dOJSZnml6pqlL7O0k14WycoALxTPZPAJ5Q1DycoAA3n+BDA1WRlYn8DKwpQ3DCUrA+tLfJPa++MAU5OVAWBiXo/BULIyAADEZGUAAIjJygAwMd/bB0PJygADyTEAU5OVgfUlBlbfdwUwNVkZ4DAJmDpU48UM+N1sld8fbC/H9l4o8dCgMjDas6u/suq3sNGhNVi8L92NO6eM5At3G5y+ThTt6wGvnNaWd7us3PGmjbc+sd2MuObnN12MY6BF36qYom4TCyM991+/CaRs8ifuXt9KC+Er42BNX1ONDbjbSV2Ez2A82/e9by0evWDLFzs2Ptd9onnLgJeVtRx8jpzfuh+CLeWduzupxuJkZQAAiMnKAAAQk5UBACAmKwMAQExWBgCAmKwMAAAxWRkAAGKyMgA5/FhZoD5ZGYDqpGogi6wMAAAxWTngAQaMYGXxxK89B+rbbrVVpR/Vb0d7XAtf3zp3ZBKLcFDHK4/2Q98xP9Sj4ntOSknkSi/IlsFpb2TjUB/tda8ZPDHaWat1xIGVcghmlcRKG+PNea58kX3fW1bCiNXScmurtKOW0c4d8MS737PSivf6ttXYqO+CPXSp7ntF35ccR9tWf67brdQX3pKVyZf+WAuAoRrD5RQZdKW+0EJWBgCAmKwMAAAxWRkAAGKyMgAAxGRlAACIycoAABCTlQEAICYrAwBATFYGAICYrAxwa35xJhzSuGSsrGX8y27AeY8q/P4dkr//8+n/gt/2fe9eHo/aeyrIpy/oe8eLfXfw6Oid+I2vPxfyiX/yYhb+Mqgkvi/e98ofSi/F9gFpn5efX/bXSrys408FfPS+b7eRahVV0+8F+OG8fL0b//SVRV+Hz6ErrVRtJ877i2999I59I0V6Ha5UbG+1j3biFPedkXMxvWMD+G2WSUlZL4eMaGH3g+PQdJ94KT679EOQFyZ+rjzUoHzZsQGJm8h32yo38qiV+tLLoFOw763bL3i0kb06tVjl5J7oLXdfbMBbnCjv4h7ded2pG040WXxeGQAgzWIvddYjKwMAQExWBgCAmKwMAAAxWRkAII3vUyxOVgYAgJisDACQxs/BKE5WBgCAmKwMAJDG55WLk5UBACAmKwPApzwahFXN+kvkH7vSvu9Ftqffw/jdsKMjnNujsLXfo330au19maUOT0/r7ysc9eKOR6/Z2PhB0zeiwr8b8FSrJ+7VvRT7zk6RHe965+Zl27afxXC0UIceMV121HHnS+KePGhDu8bocFKqs/fxL7sBJ9Upl79aUqeF7VbqyyCfD8XjCoe20bc3rfOi8a2hQfnr11h9EppTWGt9vaiNxn9banEpjycFB6Rgk/jc9J/B2PddaTKd7kV721XQ2PEpxqelkbfd8eoE1i7uOYl9FR/D2y7VJU2flb+W20OB7uwSsxM7gCwrZGV7KAAAI6yQlT0xAgBghBWyMsBr3n0C4BxZGVifd58AOEdWBgCAmKwMAAAxWRkAAGIrZGXftQOwNp84B7KskJUB7uOeqdEzESCLrMx/+h5F27bd80RvNMXgrJROpuhLS1VMUTnAl9W6kG2KI6TFiaJ89P2aaj46zhevsfTm1a/DSXe9fd+Htnyuynl990FFWKpyRtdDF0+NHLc5nB6Kz4exsVP1J6td372i48Ifes3u6p+VS/qX3YBuThfQ739YYXt62532RnZfWhXGh9/+muhPKnyxfXmx7rT43eVrBuHDGrugkSNaWH9vbB/Y9L5cv1q3rfXpYfrgcDGfwQjc8EAF1mMrA/icrAzA7XghATSSlcnn0AIu5m10oJGsDAAAMVmZfB7wAAA1ycoAABCTlcnn88oAQE2yMvl8BgMAqElWBgCAmKwMAAAxWZl8Pq8MI/h0E0+UBJzwL7sB771e20vGrL7bWcvVlhxGPve2eG5eOfWTR8cWHprrfd8bb53Ywsa7d5/l9na2D2O7rKKtv1jq72b1W7iqrfLQNy6tyl04IWtDaR/GQy1cbHa6GDTFg2aw761bzFJgHdtZP0Y8dB/tER3PbeT1BVmheN72OreRU9Ttl+OysBU+g1Fhp1jAFIfWGvZ9NzIvLDY4LdM9S0kUf5WVLqU76WPY0oD0RtZniCpbISsDlOXFPKOJWTCUrAwAkMarneJkZQAAiMnKAAN5YgQwNVkZYCCfVwZes0sUJysDAEBMVgYAgJisDAAAMVm5Fh9aAuAQBwcMJSvX4lvmAQDqkJUBANJ4TFbcVnmGur+vVLmzP313/IIGD33zrr39fZsxYtxaWnjovke7/H3x68vjcaOff75GOETfjTnaksYBH1G0jdcctBhf3H3c8h+39n9W49PfH7rUufp5WoZ/NWYuNXtxfd0OPbD+uviJrYzrlZ6k22blFCN2n8SI0H2u6yctXqs/g1kLIXcB9h3G3GVVLW7+5W3fcztSfL0curXdew0+gwE9zXJY3s0956XxnF7pOM96L2sW+763DNFKJQGfk5UBACAmKwNQnSedQBZZGQAAYrIysD5PJQE4R1YGoLp7fiseUIGsDKxP0gLgHFkZWJ/PYNTk59QC9cnKAAAQk5WB9fkMRk2eFgP1ycrA+u6Zyeq/QmhvYf2+AKuSlfn6yj6HuueYvhfcts05zWm5Mf1t6Q4q75Zrdr+vpcon7vmKmhZb5eLovuu1d9aG20Xl6vqWWGZvDarD7vPS2M4p6iHRLNvO23k82pHuF+x13zs7NOZ3G0nfk3o3nitza8XTyWL7bPHRpkVLTR6q2+4X5GJmh+XJylCacwgAEsnKAAAQk5UBACAmKwMAQExWBgCAmKwMAAAxWRl68mMrAGAlsjIAAMRkZejJr9sAgJXIylCa8A0AiWRl6MnnlQFgJf+yG/DKI3Z0ea4mwSyjpR6ypvvofes/M+7ewqwuH5qaETVWf66L63gcjNO3ebMcW7l78tu7Zy3VWaaPFqWz8sNKBbdAX3LPqty7952+9r603Dc9Q0zRyBaNjdy2rb0eGq+Zsj9MMSnfXg/RXH1561CNFTeoLy0zPmKpfi1xmtPOZzAusu/7Gktril6MODKLdzzrHBp3974SU1TxALfM1vS1Vl94K/FdL2V2N7IycBEHDADTkZUBACAmKwMAQExWBgCAmKwMAAAxWRkAAGKyMgAAxGRlAACIycoAABCTlQEAICYrX6T477mFTzSWt1XAaH6ZeRcj+mJ8mNdW/LfOdqzIoz21GD5xoq76DnhjA1JuOq4BTK29fpRNF4cWbMqYK4mpFc9XtPuX3YBX+i7+bTv2wuDtF992b+q+/pcZyaM19nW/Mkt5DcNb5uWFe/aaz504EajJZzDOswb4rfuxqswAIJGsDDATjzl5oiRgKFkZACbm3ScYSlYGAICYrAwAADFZGWAm3nAHuJKsDAAT8719MJSsDAAT81YDDCUrAwBATFYGgIn5DAYMJSsDAEDsX3YDLuWXs/Nk3/fuj2SU2V/ah2XEvNT3s8vfY/X0l7nDkt6Avp6Warhyc/v7uPujVb9bsth08OR7ch0o6SY41D/cC07sJu1jcs99qnvNjBjGQ41Mmce7ldmJslmj48V9OC/iGrzQfZ+vn9mWNMFz5c8rI3xC88KI54KJ9e0ke6tldlYaxll2277zktXr9JeCo+9erZy6D/gUL2vrl7dD8IX6Lbw5n1cGAICYrAwAADFZGQAAYrIyAADEZGUAAIjJygAAEJOVoTQ/SwgAEsnKUFq1H14LALciKwMAQExWhtJ8BgMAEsnKAAAQ+5fdgD5WevbW2JfEj7F2b+HjK7Mm8fR9932/oM0jBqflauMKLPfujd42MquFR+87YrRTlmrWfpJeim+daGHZ8n6ofwi2KN48DlkkK1PQtm2HNovXXzzoeG6/bNi8p78clyHejmT3Wx+dvvbLdr9mX40tHDQ+fa85oi/1Z/BhpaTSsS+55T2F23acF3wGgzns+15/C0ts4T1z7WLqV3hiSdyzGqfY91ZitAnJygAAEFshK9/zeQMszKLmiQd+QJYVsjKwGMEIgCJkZQAAiMnKAAAQk5UBACAmKwMAQExWBgCA2ApZ2bfMA6zNjxEEsqyQlQFYm2ciQBZZGbo59Oir73MyT90WYBKnZvoWkDKJKqe+f9kNeOWTAvp+CPF0kcffP/7y55+f/lWisA3btu37/rPZoxvQOPiPVv0c7QpjOMKI7cwWWdB3/f9VyUOLvKUk2u/+tN097XsXLNWnffj39jtC+97V94JHfc/I05+//2bQTR9/uHJGjkpZej/v8vZr0ouHi5XOyu1eFG74f/38yzobxAuPRl6Tkn//ecS/gsqObilXOpoYvr/4yqX6dP2Cu0TuC/vfW/rFjSk4I2/N0k7W4zMYAAAQk5UB4Dqej8JcZGUAuI7PsMJcZGUAAIjJygAAEJOVAQAgJisDwHV8bx/MRVYGAICYrAwA1/FzMGAusjIAAMRkZQAAiG2Vv8nAG1WJ9n03/rQ4tIcoqs8d3bSN+W+5Y2gGZ9c+g93nrnJmW5jnysTszrP7uaUO3V6VypXErBQdV9DR15ZmcGr7vvcqno6X4qh/2Q2A1fTdztpPyt/3/TAuO6Qv1v0gHDGDjY1MLJ5BeUJM4TTFMzvPlaE0mywAJJKVAQAgJisDAEBMVgYAgJisDAAAMVkZAABisjIAAMRkZQAAiMnKsAi/OgQAupOVobRPfm9fNdI8ANORlQEAWnnZfzfbFM+iXjTyRMn26vLQ1XLlvJzryOsWzrWV9O1L49z1vezF1fi9Kuea6HYjRrvXPta+OQwq3V4Sd+/TDXhhxOgNWl/dy3ul4yBF/SR2cxM8V35dQ0crrH5F7vt+cSNP3K7+MLZ725f0zraUxKBG/nXr77+8vlwvMGK03+5j4xJwi5R5XGz3niURXr+ZFJ84eGuCrNxR3xW70vo/1JeWL14sQq3UF15rnOvuS4aLzRJtU4w4ET5oDiRbIStbhJymeBhNjb1gcC5mwGvyyq24FbKyIgOY0Uo/5gVOU97FrZCVAcryYv4FEQGoT1YGGEgcBF7ziro4WRlgIKdgF4aRhXlFXZysDEB1wgSQZYWsbA8FAGCEFbIyAACMICsDDOSNry58XhnIIisDkEMCBuqTlfn6cmJ19XYwt20z4GW1zE76DLbcvX6NHW1hxx7VH5yJ1F8v8KF/2Q3oY9/3t0txlndCG/eUQ93puE/NMoy5+h4Mjpnr1R/zxBbe89Z91e9Iy6n6rX53KnOq1rdIVv6aodpaWjhix5nit8j2vfUUG3djl0dM3xTj013igC9jscrpXhKNZqmxrDOre6+7N/KGa//mfAbjIo1LywoEAKhDVobSvHwCgESyMgAAxGRlAACIycpQ2mLfTQUAc5GVAQAgJivXcs+HiL597QWDAwCJZGUAAIjJyrV4iAgAUIesTL57fvIEAKhPVobSvJAAgERb/Tf9X2eFE+3ve8GsKHOonfLWX9qHsf4YrtSXKXTfPOtvJitVzg17PeK4X2Zw6quf1hZWOis3LsIRqbHvsBzaTVJmZOh+97pH425dtrYHdTmxaAd50aPizTunfmEcbWHZNXhIyrzUL4aH7iVR/ERI33nWWFPT+ZfdgA62rTXxJz62SV9grw1qYcu8JN46y6Nt9yyJQw1o+X+LD2OuxFVQeQGma9wYv9Yq78aSGLHzdKzG9eaFFj6vDJQjaQFQhKwMANfxVBLmIisDAEBMVgYAgJisDAAAMVkZAABisjIAXMePeYG5yMoAABCTlQHgOn5mHMxFVgbKESYAKEJW5utLNCHiU5WzS1zXtpTPTTGG3XeJKXrN3Wz1j8PXK+dE+/te0MK+iUOFcX1VjFvIKvxD7VNjqD9nIXThHCyoflpb2ARZubLbbhCNZdM+Pt0v2F1Wl6ew0rx0NyIr1+91ovora8S81N+gprh1u/plRkc+g8Fh9ghod8/ACgtzCN6NrEw++w4AUJOsDAAAMVkZAABisjIAAMRkZQAAiMnKAAAQk5UBACAmKwMAQExWJp9f1gAA1CQrA+vz+24AOEdWPs/T0I62bXs9nm+/YLS/GvD9l+kt/G7Gxber0Ovi3g6RYezo+sE8ersRr9z6bqFHW/j7yj//5uiMdJzBQcWw/Y8ul/r8Ioy2edwSUr4vfLKNPv7t99/s+/7JUD9dbS6Dzsvu1yzr3ABeMETfVf1heb++RcuX3aoe0n2YL8dVy6G7nFhW9cus/kkhiRUnK8fGvf6+XvcNonuXpxjtlYYxUf310t2IeemelVeal8SFUH9R19+9p1gv3a20AJfkMxgAQAn3TI1TPOm4M1kZAABisjIAAMRkZQAAiMnKAAAQk5UBACAmKwMAQExWBgCAmKwMAAAxWRkAAGKyMgAAxP5lN2CUbdt+/qrMp/8cdKPfdzl33xHX7Oj7t3H+1YyjLdz3vfE3fD6+7OfgvGjG20tVGMZHG8Ih/TkmT1/2pH0A0333+ucfvv/3xde//csTzXjSeMH0ykn/JcAvRqC9DtN7McKLvfHtthkqsrTfblDF/W5/eJTAX5I3/V4aC/1oZ19c9ugW1n7r6/syzqFGPrXwmkNiimE85Gnczh0G5wY/5VzvvrK63/rD+/41oX1vnTWM4w6gT9o5upI/2XY+bFv99TLi1odkvT5ZI4ytatnnyl28rt0ir/gbvV2H6X353cIXz2aydNzOxh1FYSOPtvxQeb++9bf06Svur9Grc4h2n8FxD+k/vOzQB6gn3nl78Z9fVlY/j7GtvM+TwueVgYskZj4nFgDnyMoAABCTlQFgYnU+pQNLWiEre3cVAIARVsjKAAAwwgpZ2dtPAACMsEJWBgCAEWRlAJiYb9qBoWRlAJiYDyLCULLyrDxIAAAYTVaelQcJPPHy6QXrhYVZ+zCUrHxe7vbU9+5TbLVTNJIXzOBr9cfHS45eOs51/bJ5aGznLN1psVJfbm6z94W6l3j3cZ5iEbb3uv6AN2rvyBQl0djIxF53170vy9T2bU2x2TZK3JPb1d+9291wC12S58rkW+kogtGsF4ArycoAABCTlQEAICYrAwBATFYGAICYrAwAADFZGQAAYrIyAADEZGUAAIjJygAAEJOVAQAgJisH/ApZAG7LIQg/ycrPptgjpmhku33fu19zsSHK0ncYR0x0LxMVTOVhXM9EhdGipTuLdbnRoF5v23bP8VzMVnnbba+wxl6MKNnEWzfqPsXd52XErRtNMTh9r5m4CnI1djy3aPvefaVtp91Ku0S7+odgoinSav1hvDPPlWERjVutHbksUwNQkKwMpU3xRKQ+wwjAObIylOZZIwAkkpUBACAmKwMAQExWhtJ80BYAEsnKAAAQk5WhNN/bBwCJZGUAAIjJygAAEJOVoTTf2wcAiVbIyokf6LzhZ0lFtxduOzjbtt227x2tNIaL9WWl7nRncFjeVj/tPdbhvu/ff/j6sThPtH/btsfVni715K8rd7l1yxc/Xf/nv3p7659jdah5h76+l3PtDP9VWCS/bzS6p083+tnU07f+2akX129x57PtaS6etoJDI7nAejl0hbAlv/elQ8My6AAKl8nXqRbW8WLHO3ep8CxLH5xxu9mh2e842o3qh7E7myArc43ELTKxCEf0urE7R7f4jtKPwxQrDWP9fTuxvBtNsQq6byaDrtnXPbfQ+ov6zlb4DAazm+LQAqipPWYJZHCCrAwAADFZGQAAYrIyAEzMx9hgKFkZAABisjIAAMRkZQCYmJ9uAUPJygAAEJOVAbgdz2KBRrIyAEzMz8GAoWRl8nnAA1xspXw5xe9whnnJyvznhoF1lvNglnYWt9IwFu/LoeYV78tiWkZ7vRnp26P1xoe3tjUSUmPtjuhs1rJZY+LGSdzOGqemewvbS2LE4FxfkIOmuG9Hjjay5e7t18zd8bL6kjs+xWUNzqGFkLWFHtK3vBsvSBbPlT/i9SV8Je3y+77XP10OtbB+d8RQzlmsHhbrDm/JyizIaxgWttI5vVJf4InyXsYKWVkwAlibfR7IskJWBmBtHtGxMOVdnKzMguw7MIX2p8WeKwNZZGUW5FhlYcobFmNRF7dCVvYQEbiPlXa89r6s1Gt4oryLWyErAwDACLIyAADEVsjKPugDAExKjCluhazsgz4AAIywQlbO+qlDXgjyW+Irt8aCHFG31kIXiTPYyIMJ+JphqdLXv+wGvLdt22OD/i67p/88erWvgzv+z/veofS/h+h3x0eflF3ucoc5+stjsfz83++/z7p1+JUvrnN09tNX5dPdP9mdvv7vEvi9HO5c2yP8NZ4dd7ywPEbrUjlPF3m9qH/f4uc+cOjuh340SuKK+HlQhgv2aNvCkvt5Ea9UE72p/lztpdbYiylOmvoPJru3cMS8dC+JrHnJLdqslZVYY+239nx3aouVRKPEvqxUtInhZKVhnMgKn8Ggi/q7PADAxWRlKM1TBABIJCsDAEBMVgbW5/E8AOfIysD6fBwfgHNkZQAAiMnKAAAQk5UBACAmKwMAQExWBgCAmKwMpfkBDl34mXEAnCMr8/UlkBUm5F2scS1YMrO758pS3nDCVnm/GLRcy3b5UH/be9F9GMsO4Antg7NGr48WQ2Ovl6mx7mswfRPLCj3dW5i4AAftzBc7UQm9+pI+gFk11nG/3bbSaW15t3uuXLnaKreNNez7rsxe6D44uaPt6eDFKi+uo2u/Y18O3TqxaHNf87/+4sqldQf3ysr1q22KDQWgC/sYUN+9svJK6ud+gNfsY0B9sjIAAMRkZQCq82kNIIusDEB1Pq0BZJGVAQDSeClYnKwMlOMNdwCKkJUBANJ4OlCcrAyU4x1JnggTQBZZeVZODgCA0WTlWtoTsAdvQFmNW5kdr6y+j2Nmebhzz17zlqxciHXFjFaq2xF96R7yZkmNKxVGo+Jdzmre0fsWH0ZuaKu87XZfMO2dbbx19wseumb3Wzca0evut76h7jV2aPrqT41q/NwUryUaJQayxC10JVMMY/fN9obbTgWeK3/ERgZftm84wsEBc5GVgfVJJ9ThtSXMRVYGgOt45QZzkZUBACAmKwMAQExWBtbnE6IAnCMrA+vzCVEAzpGVAQAgJisDAEBMVgYAgJisDAAAMVn5I/W/ud63NHHOocopXmbFm3dzZodztm1rKR4Fxue2ymmvb4kf7enbux+64DLLNavX3afv6DW7X7D9slSTONG5O7ZyhSyV09ry/mU3oI8RNXTDukzscsqtt63za8VDF+weOxJvvZjuVdH9ajfcnUZoHMbE9ZLYwu41NsW2k9hri7oyn8FgQYmb8hTnAS84sZiOooWhZGXy2egBgJpkZQAAiMnK5PO5BQCgJlmZBflQBwCzcGYVJyuzIA+qAZiFM6s4WRkAAGKyMgAAxGRlAACIycrk820NAKf5tCsMJSuTz297BmAxzpdlyMpXuOeCWanXU/SlsZFT9CWR8aGOlmpUsTUdnRfzWNm2wNvfIyos98Hk27ufuOnraw5apY3D2H737uXa99ZHh7Fvd9K32rttJh37O6hyuq+s3Ap/K7F56avvkAWW6ghTTKK5S+G58keyYvqh1bLv+9uvt/y6ODov41pysZYam0JWL5YZwJ+u71HiME40fRM1FYpYIStb+QCl3HBbnqLLUzQSqlkhKwMAwAgrZOUpPmMEAMB0VsjKAAAwgqwMAAAxWRkAAGKyMgAAxGRlAACIycoAABCTlQEAILZCVk78RUTL/A6kWX5G9SztvJtt20wN1GepwgkrZOXFVn5Ldw51ufjmeLRtffvS/dVO+wUrTwrXO7qox7VkXrl7nUmBVW2Vn4y2bz2Nveh+wXaLbaMt45Pb5cqF/ZBY3onqr6zE0R5x6/p7Y6Mp1kvWDCb2pd1KM9hoxFIlxQrPlblY45K28lmY8uYCymxqpm8ZsjLATNoPYEf1CwYHaCQrA8DE5H4YSlYG4Ham+Hw/N+HVTnGyMgBAGq/cipOVAWBikhYMJSsDwMS8gw9DycoAABCTlQFgYj6DMTvvDBQnKwMApPFqpzhZGQAAYotk5ZbXZIdet3mRByP0XVkj1um2bW8v2/I1S0p8p7j91t2Pg76OnkQt1fhZi6647BTrpW95H90lphii29oqf0pG6VRztFoSZ7DvyTpimbQPzqG7WzUzOlFgbye6+2qtcFgobwaZ4nSrsAbvSVa+SPdxHpS0+qqflROHcYoZbLTSRI9QfwZX0n2u+77wzpXYl+63drRxmUU+gwHwggMGgHNkZWB99R/4AVCTrAwAADFZGQAAYrIyAADEZGUAAIjJysD6/BwMAM6RlYH1+TkYAJwjKwMAQExWBgCAmKwMAJ/yOZ/XGsenfRgNOJeRlRklcSOr/41cdvleWkYyfbTTGwBLsrK4xlY/VdxN++JvmbvcrWSZ6jKMF3MEdtFeOfUHfFBfsnbRvou676kx6NYraRzG+pVDI8+VF2dddWEYYT3WNdBCVgaguns+v2wk9NdkXpYhK8/KIgTuw44HZJGVAQAgJisDAEBMVgYAgJisDAAAMVkZAABisjIAAMRkZQAAiMnKAAAQk5UBuJ2VfrmJX2pYk3lZxr/sBrCybdv2ff+5Xzz9Z6JZTsr0dj4m8at53w+n+Ggv6tQJjKjGzy94aFWeFl7/eznfdpHetuO3taWfxIzWvqq7F0P9DUX9v9Z9BvsO+KHmZc1190Ymruh2xStnhPrb3deRYRzRnZRJPNqRlDU4xaK+M5/BAGL1z/7Fjo3FunM3pu+1rPE5dF+TSEhWBpiJ4xzgSrIyAADEZGUAAIjJygAAEJOVAWZS/3suR7hnr4EKZGUAqvMdjUAWWRkAAGKyMgAAxGRlAACIycoAa1rp++FW6gswF1mZUaY426ZoZIopRmaKRrZbrDsUpMZeMz6EtsrfXKxqX2ifuPZhHHHNEboUbXp1zTLa7d72aJayaWnnetPXIuu8ODSGuVNzwRA9mv19o6EF9rM727bt+/743xP37T4v663BsEdP000Kz5U5LHHf2fe915bR8VJ8tW3lUwx4Y3nPcvr2ldXrKSrn66p2Pu1dg276e4d8/Of3X9pC+/prMI1zBbIy8ClbOdNZ6dXOSgtwpXlhGbIylObkAF5baZdYKfezDFkZSnNyAEAiWRkAJuYVNQwlKwMAQExWBgBI452B4mRlAACIycoA3I4nedSx0k8yWZKsDMDtrJROVuoLFCQrQ2lOQQBIJCsDAKTxiaDiZGVmcreHrHfrbwUOrdeyarLvvAzqhQULS/qX3YA+1jje1ttnG+flUMdbvnhEPXS/5ojprp8n6rfwa4b9pGMLT4xh5TW4bVti3TbevX1w2vsyYrPNkrsAG8us7wUpznPlQqyoXqY4D/icJfO5fd9XGsbbvk6mi+5zvdLiujNZGRZhUwaA7mTlWsQdAIA6ZGUAAIjJygAAEJOVAQAgJisDAEBMVgYAgJisDAAAMVkZAABisjIAAMRkZY7x21m7MIxwZzfcAbK6fOi+N5wXWvzLbsDVUlbCLL+Nr/vg3Hbfub7js9RYojWq8ehETxFQ7qnvEE0x4HdrZN/VapNPdK+snHhsqPKbGFFjiucmuk90ezUm3rq7ldZLY1+myKArSVkvj69Zqbwn4jMYAAAQk5UBYGKeNcJQsjIAAMRkZQAAiMnKAAAQk5UBACAmKwPAxPzMOBhKVgYAgJisDAAT8zPjYChZGQAAYrIyAADEZGXoxnfYwG1Z/vdhru/mX3YDqOXt596O7hHXf5Du0cL2dra0cNu2QZtjx/Hp2+Ul9er4eidlY4/aB3ClGptiuvsO+KEdL2UTa7z7uLnru2RWWi9L8lyZ/9V9uaas/xE3HdQR++OVOo62iYMR1jiDWI+szDGLbT2J3VlsJO/mntM3xRNWPjfFxrjve8sX33Op0peszIJsjgBAF7IyAADEZGUW5J1iAKALWRkAAGKyMgAAxGRlAACIycoAABCTlQEAICYrAwBATFYGAErwEz8pSFbmf7VsUoc2MrveC9u2FR+fIr/+8MUoFR/Ao5QEFRytw45FW7z+ua1/2Q2glpatqv287H72Jx7V3W/9GJm+A97doF53/FeNLWwvxfYuJ5ZEu6ziqR96Eid6hO4D3r6yut+9+4D3vWD92qY7z5UBuB2Jh3OmeO1EX7IywJoc6jch98NQsjKwPqkRgHNkZQCYmJeCMJSsDAAAMVkZAABisjKwPt/8BMA5sjIAAMRkZQAAiMnKAAAQk5UBYGI+jg9DycosyE8bhS8RCqCHf9kNuNQjQo04P77D2ffF931//Flua/Q0hn/956Gr/Z7r09ORGDu637rxglOU7tHB+dmpbdu+6+REZ4sM4+/r/2xYSyOPtrB9zH+vYvH9kCuH62nPnGKmstbgz7EKL35uS6Gse2Xlh6EV/PPilkq7F+P2yTCagk8stt3/7sv330zXzdcN/v3S/bVDE30unVw21FMkvBF6DezR4kmU3sIXYz7dlsJrPoMBMFD6id5R/b7IKEB3sjIAAMRkZQAAiMnKAAAQk5UBACAmKwMAQExWJp9vXWdhyhtgarIy+er/ICoA4J5kZfJ58MbCvBQEmJqsTD5hAgCoSVauZYrUOEUjKUjlADAdWbmQxZLEYt0B2j8uZfl/rn0Mb/gxtkMFphr50FZ5janvF/pO3KChbmzkFEdCbjV27PhEy+ptrw/1pXvxTFG3KRablxETXb94RmwULX2ZYoPqPtF32yKm47kyX18Wam19Z2eWuW5p5yx9uRvz8lr9oDzCSn3hbmRloBzHKtzTPdf+FE/T70xWBgCAmKwMlOMpC3Af93yaPhFZGSjHyQHch6cDxcnKAAAQk5UBACAmKwMAQExWBhjIZ6+B1+wSxcnKAAP5rh2AqcnKAAN5YgQwNVmZ/zjRgftI3PFstjAXWZkh9n1vPw8avzL3gMm6u2P1tSmK54YS56XlmlPUw0o73hQDDn/ZVDAAAIQ8VwYAgJisDAAAMVkZAABisjIAAMRkZQAAiMnKAAAQk5UBACAmKwMAQExWBgCAmKwMAAAxWRkAAGKyMgAAxGRlAACIycoAABCTlQEAICYrAwBATFYGAICYrAwAADFZGQAAYrIyAADEZGUAAIjJygAAEJOVAQAgJisDAEBMVgYAgJisDAAAMVkZAABisjIAAMRkZQAAiMnKAAAQk5UBACAmKwMAQExWBgCAmKwMAAAxWRkAAGKyMgAAxGRlAACIycoAABCTlQEAICYrAwBATFYGAICYrAwAADFZGQAAYrIyAADEZGUAAIjJygAAEJOVAQAgJisDAEBMVgYAgJisDAAAsf8P0ISTRmNFVt4AAAAASUVORK5CYII=" alt="Código QR de ATH Móvil de Organización Brillando Juntos L.L.C.">
+      <div>
+        <div class="eyebrow">Apóyanos</div>
+        <h3>Tu aportación impulsa a nuestros jóvenes</h3>
+        <p>Escanea el código QR con <strong>ATH Móvil</strong> o busca nuestro pATH en la aplicación para hacer tu donativo. Cada aportación apoya los programas deportivos, recreativos y comunitarios de la organización en Las Marías.</p>
+        <p class="donate-path"><strong>pATH:</strong> /brillandojuntosllc</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footerin">
+      <div class="footer-brand">
+        <img src="BRILLANDO JUNTOS LOGO.PNG" alt="Logo Organización Brillando Juntos L.L.C.">
+        <div>
+          <strong>ORGANIZACIÓN BRILLANDO JUNTOS L.L.C.</strong>
+          <span>Baloncesto · Recreación · Comunidad</span>
+        </div>
+      </div>
+      <div class="social">
+        <a class="s-fb" href="https://www.facebook.com/share/1JsZM6WTZe/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a class="s-ig" href="https://www.facebook.com/share/1JsZM6WTZe/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+        <a class="s-yt" href="https://www.facebook.com/share/1JsZM6WTZe/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Organización Brillando Juntos L.L.C. · Todos los derechos reservados</div>
+    <div class="credit">Diseñado por <img src="artek-insignia-claro.png" alt="artek WEB DESIGN"></div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-btn lb-close" id="lb-close" aria-label="Cerrar">✕</button>
+  <button class="lb-btn lb-prev" id="lb-prev" aria-label="Anterior">‹</button>
+  <img id="lb-img" src="" alt="Fotografía del torneo">
+  <button class="lb-btn lb-next" id="lb-next" aria-label="Siguiente">›</button>
+  <div class="lb-count" id="lb-count"></div>
+</div>
+<script>
+// Menú móvil
+document.getElementById('burger').addEventListener('click', function(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+document.querySelectorAll('#mobileMenu a').forEach(function(a){
+  a.addEventListener('click', function(){
+    document.getElementById('mobileMenu').classList.remove('open');
+  });
+});
+
+// Panel del torneo (compacto / desplegable)
+var panelTorneo = document.getElementById('panel-torneo');
+var btnTorneo = document.getElementById('btn-torneo');
+btnTorneo.addEventListener('click', function(){
+  var abierto = panelTorneo.hidden;
+  panelTorneo.hidden = !abierto;
+  btnTorneo.textContent = abierto ? 'OCULTAR INFORMACIÓN DEL TORNEO' : 'VER INFORMACIÓN DEL TORNEO';
+  if (abierto) panelTorneo.scrollIntoView({behavior:'smooth', block:'start'});
+});
+document.getElementById('btn-cerrar-torneo').addEventListener('click', function(){
+  panelTorneo.hidden = true;
+  btnTorneo.textContent = 'VER INFORMACIÓN DEL TORNEO';
+  document.getElementById('elite-classic').scrollIntoView({behavior:'smooth'});
+});
+
+// Carrusel del hero
+(function(){
+  var car = document.getElementById('hero-carousel');
+  if(!car) return;
+  var slides = car.querySelectorAll('.slide');
+  var dots = car.querySelectorAll('.car-dot');
+  var i = 0, timer = null, DELAY = 5000;
+  function go(n){
+    slides[i].classList.remove('active');
+    dots[i].classList.remove('active');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('active');
+    dots[i].classList.add('active');
+  }
+  function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+  function play(){
+    stop();
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    timer = setInterval(function(){ go(i+1); }, DELAY);
+  }
+  car.querySelector('.car-prev').addEventListener('click', function(){ go(i-1); play(); });
+  car.querySelector('.car-next').addEventListener('click', function(){ go(i+1); play(); });
+  dots.forEach(function(d, n){ d.addEventListener('click', function(){ go(n); play(); }); });
+  car.addEventListener('mouseenter', stop);
+  car.addEventListener('mouseleave', play);
+  play();
+})();
+// Equipos y plantillas
+var PLANTILLAS = [
+  {id:'junior-a', nombre:'EPC Junior A', color:'magenta', jugadores:[
+    {nombre:'Justin Rios', numero:'39', posicion:'PG/SG', foto:'rosters/junior-a/justin-rios-39.jpg'},
+    {nombre:'Abdiel Cruz', numero:'6', posicion:'SF/PF', foto:'rosters/senior-b/abdiel-cruz.jpg'}
+  ]},
+  {id:'junior-b', nombre:'EPC Junior B', color:'magenta', jugadores:[]},
+  {id:'senior-a', nombre:'EPC Senior A', color:'turquoise', jugadores:[
+        {nombre:'Emmanuel A. Feliciano', numero:'22', posicion:'PG/SG', foto:'rosters/senior-a/emmanuel-a-feliciano.jpg'},
+        {nombre:'Edrick Y. Valentín', numero:'24', posicion:'SF', foto:'rosters/senior-a/edrick-y-valentin.jpg'},
+        {nombre:'Wilmer E. González', numero:'77', posicion:'PG', foto:'rosters/senior-a/wilmer-e-gonzalez.jpg'},
+        {nombre:'Dionel Soto', numero:'70', posicion:'PG/SG', foto:'rosters/senior-a/dionel-soto.jpg'},
+        {nombre:'Jeremy Astacio', numero:'14', posicion:'C', foto:'rosters/senior-a/jeremy-astacio.jpg'},
+        {nombre:'Ian Nahir Rodriguez', numero:'32', posicion:'PF', foto:'rosters/senior-a/ian-nahir-rodriguez.jpg'},
+        {nombre:'Helson Jadiel Sánchez', numero:'45', posicion:'SF/PF', foto:'rosters/senior-a/helson-jadiel-sanchez.jpg'},
+        {nombre:'Jaicob O. Campos', numero:'9', posicion:'SG/SF', foto:'rosters/senior-a/jaicob-o-campos.jpg'},
+        {nombre:'Josstine Y. Ruiz', numero:'0', posicion:'SG/SF', foto:'rosters/senior-a/josstine-y-ruiz.jpg'},
+        {nombre:'Ian M. Ojeda', numero:'91', posicion:'C', foto:'rosters/senior-a/ian-m-ojeda.jpg'},
+        {nombre:'Caleb A. Vargas', numero:'4', posicion:'SF', foto:'rosters/senior-a/caleb-a-vargas.jpg'}
+  ]},
+  {id:'senior-b', nombre:'EPC Senior B', color:'turquoise', jugadores:[
+        {nombre:'Gadiel Obed Badillo', numero:'65', posicion:'SG/SF', foto:'rosters/senior-b/gadiel-obed-badillo.jpg'},
+        {nombre:'Bayron Ríos', numero:'1', posicion:'PG', foto:'rosters/senior-b/bayron-rios-1.jpg'},
+        {nombre:'Matthew Matias', numero:'30', posicion:'SF/PF', foto:'rosters/senior-b/matthew-matias.jpg'},
+        {nombre:'Luis Angel Morales', numero:'99', posicion:'PG/SG', foto:'rosters/senior-b/luis-angel-morales.jpg'},
+        {nombre:'Abdiel Cruz', numero:'6', posicion:'SF/PF', foto:'rosters/senior-b/abdiel-cruz.jpg'},
+        {nombre:'Yedrid Rosado', numero:'23', posicion:'C', foto:'rosters/senior-b/yedrid-rosado.jpg'}
+  ]},
+  {id:'coaches', nombre:'Coaches', color:'navy', jugadores:[
+    {nombre:'Angel Rivera', numero:'', posicion:'Senior A, Senior B', foto:'coach-angel-rivera.jpg', detalle:'Certificado por la Federación de Baloncesto de Puerto Rico y el DRD.'},
+    {nombre:'Antonio Feliciano', numero:'', posicion:'Junior A, Junior B', foto:'coach-antonio-feliciano.jpg', detalle:''}
+  ]}
+];
+var equipoActivo = 0;
+var SILUETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-3.8 4-5.8 7.5-5.8s6.5 2 7.5 5.8"/></svg>';
+
+function fotoJugador(j){
+  return j.foto ? '<img src="' + j.foto + '" alt="' + j.nombre + '" loading="lazy">' : SILUETA;
+}
+function dibujarTabs(){
+  var tabs = document.getElementById('team-tabs');
+  tabs.innerHTML = '';
+  PLANTILLAS.forEach(function(eq, i){
+    var b = document.createElement('button');
+    b.className = 'team-tab t-' + eq.color + (i === equipoActivo ? ' active' : '');
+    b.textContent = eq.nombre;
+    b.addEventListener('click', function(){ equipoActivo = i; dibujarTabs(); dibujarPlantilla(); });
+    tabs.appendChild(b);
+  });
+}
+function dibujarPlantilla(){
+  var grid = document.getElementById('player-grid');
+  var eq = PLANTILLAS[equipoActivo];
+  grid.className = 'player-grid' + (eq.jugadores.length && eq.jugadores.length <= 3 ? ' centered' : '');
+  grid.innerHTML = '';
+  if (!eq.jugadores.length){
+    grid.innerHTML = '<div class="empty-roster" style="grid-column:1/-1">' + SILUETA + '<p>Plantilla de ' + eq.nombre + ' por anunciar</p></div>';
+    return;
+  }
+  eq.jugadores.forEach(function(j){
+    var card = document.createElement('div');
+    card.className = 'player-card';
+    card.innerHTML = '<div class="player-photo">' + fotoJugador(j) + '</div>' +
+      '<div class="player-info"><div class="player-name">' + j.nombre + '</div>' +
+      (j.numero ? '<div class="player-num">#' + j.numero + '</div>' : '') + '</div>';
+    card.addEventListener('click', function(){ abrirPerfil(eq, j); });
+    grid.appendChild(card);
+  });
+}
+var pm = document.getElementById('player-modal');
+function abrirPerfil(eq, j){
+  document.getElementById('pm-photo').innerHTML = fotoJugador(j);
+  var t = document.getElementById('pm-team');
+  t.className = 'pm-team pm-' + eq.color;
+  t.textContent = eq.nombre;
+  document.getElementById('pm-name').textContent = j.nombre;
+  var meta = document.getElementById('pm-meta');
+  meta.innerHTML = '';
+  if (j.numero) meta.innerHTML += '<span>#' + j.numero + '</span>';
+  if (j.posicion) meta.innerHTML += '<span>' + j.posicion + '</span>';
+  var viejoDetalle = document.getElementById('pm-detalle');
+  if (viejoDetalle) viejoDetalle.remove();
+  if (j.detalle){
+    var d = document.createElement('p');
+    d.className = 'pm-detalle';
+    d.id = 'pm-detalle';
+    d.textContent = j.detalle;
+    meta.parentNode.insertBefore(d, meta.nextSibling);
+  }
+  pm.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function cerrarPerfil(){
+  pm.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('pm-close').addEventListener('click', cerrarPerfil);
+pm.addEventListener('click', function(e){ if (e.target === pm) cerrarPerfil(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && pm.classList.contains('open')) cerrarPerfil(); });
+dibujarTabs();
+dibujarPlantilla();
+
+// Directiva: para agregar un directivo, anade {nombre:'Nombre Apellido', puesto:'Puesto', foto:'foto-directivo.jpg'}.
+// Si aun no tiene foto, deja foto:'' y se muestra la silueta.
+var DIRECTIVA = [
+  {nombre:'Por anunciar', puesto:'Puesto por anunciar', foto:''},
+  {nombre:'Por anunciar', puesto:'Puesto por anunciar', foto:''},
+  {nombre:'Por anunciar', puesto:'Puesto por anunciar', foto:''},
+  {nombre:'Por anunciar', puesto:'Puesto por anunciar', foto:''},
+  {nombre:'Por anunciar', puesto:'Puesto por anunciar', foto:''}
+];
+function dibujarDirectiva(){
+  var grid = document.getElementById('directiva-grid');
+  grid.className = 'player-grid centered';
+  grid.innerHTML = '';
+  DIRECTIVA.forEach(function(d){
+    var card = document.createElement('div');
+    card.className = 'player-card';
+    card.innerHTML = '<div class="player-photo">' + (d.foto ? '<img src="' + d.foto + '" alt="' + d.nombre + '" loading="lazy">' : SILUETA) + '</div>' +
+      '<div class="player-info"><div class="player-name">' + d.nombre + '</div>' +
+      '<div class="player-pos">' + d.puesto + '</div></div>';
+    grid.appendChild(card);
+  });
+}
+dibujarDirectiva();
+
+// Panel de equipos (compacto / desplegable)
+var panelEquipos = document.getElementById('panel-equipos');
+var btnEquipos = document.getElementById('btn-equipos');
+btnEquipos.addEventListener('click', function(){
+  var abierto = panelEquipos.hidden;
+  panelEquipos.hidden = !abierto;
+  btnEquipos.textContent = abierto ? 'OCULTAR EQUIPOS' : 'VER EQUIPOS';
+  if (abierto) panelEquipos.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+// Galería (carga las fotos de torneo-fotos del repositorio)
+var fotosGaleria = [];
+var galeriaCargada = false;
+var galeriaWrap = document.getElementById('galeria-wrap');
+var btnGaleria = document.getElementById('btn-galeria');
+
+async function cargarGaleria(){
+  var grid = document.getElementById('galeria-fotos');
+  var API = 'https://api.github.com/repos/lasmariaseliteclassic/lasmariaseliteclassic.github.io/contents/torneo-fotos';
+  try {
+    var respuesta = await fetch(API);
+    if (!respuesta.ok) throw new Error('Error al obtener las fotos');
+    var archivos = await respuesta.json();
+    var fotos = archivos.filter(function(a){
+      return a.type === 'file' && /\.(jpe?g|png|webp)$/i.test(a.name);
+    });
+    fotos.sort(function(a,b){ return a.name.localeCompare(b.name, 'es', {numeric:true}); });
+    grid.innerHTML = '';
+    fotosGaleria = fotos.map(function(f){ return f.download_url; });
+    fotos.forEach(function(foto, index){
+      var img = document.createElement('img');
+      img.src = foto.download_url;
+      img.alt = 'Las Marías Elite Classic 2026';
+      img.loading = index < 8 ? 'eager' : 'lazy';
+      img.addEventListener('click', function(){ abrirLightbox(index); });
+      grid.appendChild(img);
+    });
+    if (!fotos.length) grid.innerHTML = '<p class="empty">No hay fotografías disponibles.</p>';
+  } catch(e) {
+    grid.innerHTML = '<p class="empty">No se pudieron cargar las fotografías.</p>';
+  }
+}
+
+btnGaleria.addEventListener('click', function(){
+  var mostrar = galeriaWrap.hidden;
+  galeriaWrap.hidden = !mostrar;
+  btnGaleria.textContent = mostrar ? 'OCULTAR GALERÍA' : 'VER GALERÍA';
+  if (mostrar && !galeriaCargada) { galeriaCargada = true; cargarGaleria(); }
+});
+document.getElementById('btn-cerrar-galeria').addEventListener('click', function(){
+  galeriaWrap.hidden = true;
+  btnGaleria.textContent = 'VER GALERÍA';
+});
+
+// Lightbox
+var lightbox = document.getElementById('lightbox');
+var lbImg = document.getElementById('lb-img');
+var lbCount = document.getElementById('lb-count');
+var lbIndex = 0;
+
+function abrirLightbox(i){
+  if (!fotosGaleria.length) return;
+  lbIndex = i;
+  actualizarLightbox();
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function actualizarLightbox(){
+  lbImg.src = fotosGaleria[lbIndex];
+  lbCount.textContent = (lbIndex + 1) + ' / ' + fotosGaleria.length;
+}
+function cerrarLightbox(){
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+function lbMover(dir){
+  lbIndex = (lbIndex + dir + fotosGaleria.length) % fotosGaleria.length;
+  actualizarLightbox();
+}
+document.getElementById('lb-close').addEventListener('click', cerrarLightbox);
+document.getElementById('lb-prev').addEventListener('click', function(e){ e.stopPropagation(); lbMover(-1); });
+document.getElementById('lb-next').addEventListener('click', function(e){ e.stopPropagation(); lbMover(1); });
+lightbox.addEventListener('click', function(e){ if (e.target === lightbox) cerrarLightbox(); });
+document.addEventListener('keydown', function(e){
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') cerrarLightbox();
+  if (e.key === 'ArrowLeft') lbMover(-1);
+  if (e.key === 'ArrowRight') lbMover(1);
+});
+</script>
+</body>
+</html>
